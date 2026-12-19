@@ -9,11 +9,12 @@ export function getStaticPaths() {
 const { project } = Astro.props;
 const date = new Date(project.updatedAt).toLocaleDateString('id-ID', { dateStyle: 'long' });
 const demo = project.homepage.startsWith('http') ? project.homepage : null;
+const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout title={`${project.name} — xein`} description={project.description || `Repository ${project.name} oleh xein`}>
   <article class="section container detail">
-    <a href="/projects" class="back-link">← Kembali ke proyek</a>
+    <a href={`${base}/projects`} class="back-link">← Kembali ke proyek</a>
     <h1>{project.name}</h1>
     <p class="lead">{project.description || 'Belum ada deskripsi untuk repo ini.'}</p>
 

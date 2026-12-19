@@ -31,6 +31,33 @@ const ProjectSchema = z.object({
 
 const projectsSchema = z.array(ProjectSchema);
 
+interface RepoNode {
+  name: string;
+  description: string | null;
+  url: string;
+  homepageUrl: string | null;
+  isPrivate: boolean;
+  isArchived: boolean;
+  createdAt: string;
+  updatedAt: string;
+  pushedAt: string;
+  stargazerCount: number;
+  forkCount: number;
+  watchers: { totalCount: number };
+  licenseInfo: { name: string } | null;
+  primaryLanguage: { name: string; color: string } | null;
+  repositoryTopics: { nodes: { topic: { name: string } }[] };
+}
+
+interface RepoQueryResult {
+  user: {
+    repositories: {
+      nodes: RepoNode[];
+      pageInfo: { hasNextPage: boolean; endCursor: string | null };
+    };
+  } | null;
+}
+
 async function main() {
   console.log('Fetching public repositories for user xein-al...');
 
@@ -94,8 +121,8 @@ async function main() {
   let cursor: string | null = null;
 
   while (hasNextPage) {
-    const variables = { username: 'xein-al', cursor };
-    const result = await octokit(query, variables);
+    const variables: { username: string; cursor: string | null } = { username: 'xein-al', cursor };
+    const result: RepoQueryResult = await octokit<RepoQueryResult>(query, variables);
     const user = result.user;
 
     if (!user || !user.repositories) {

@@ -520,7 +520,6 @@
 --skip-link-padding:    var(--space-3) var(--space-4);
 
 --hc-border-width:      3px;   /* high contrast mode */
---motion-reduce-duration: var(--motion-reduce-duration);
 ```
 
 ---

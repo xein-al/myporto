@@ -1,21 +1,22 @@
 ---
-const path = Astro.url.pathname;
+const base = import.meta.env.BASE_URL;
+const path = Astro.url.pathname.replace(/\/$/, '');
 const links = [
-  { href: '/', label: 'Home' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: `${base}/`, label: 'Home' },
+  { href: `${base}/projects`, label: 'Projects' },
+  { href: `${base}/about`, label: 'About' },
+  { href: `${base}/contact`, label: 'Contact' },
 ];
 ---
 
 <header class="site-header">
   <nav class="container nav-inner" aria-label="Navigasi utama">
-    <a href="/" class="brand">xein<span class="brand-dot">.</span></a>
+    <a href={`${base}/`} class="brand">xein<span class="brand-dot">.</span></a>
     <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-menu">☰</button>
     <ul id="nav-menu" class="nav-menu">
       {links.map(link => (
         <li>
-          <a href={link.href} aria-current={path === link.href ? 'page' : undefined}>
+          <a href={link.href} aria-current={path === link.href.replace(/\/$/, '') ? 'page' : undefined}>
             {link.label}
           </a>
         </li>

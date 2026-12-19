@@ -222,7 +222,7 @@
   --leading-relaxed: 1.6;
   --leading-snug: 1.375;
   --leading-tight: 1.1;
-  --motion-reduce-duration: var(--motion-reduce-duration);
+  --motion-reduce-duration: 1ms;
   --print-bg: #ffffff;
   --print-border: #cccccc;
   --print-link: #000000;
