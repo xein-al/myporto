@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects, slugify } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: slugify(project.name) }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const date = new Date(project.updatedAt).toLocaleDateString('id-ID', { dateStyle: 'long' });
+const demo = project.homepage.startsWith('http') ? project.homepage : null;
+---
+
+<BaseLayout title={`${project.name} — xein`} description={project.description || `Repository ${project.name} oleh xein`}>
+  <article class="section container detail">
+    <a href="/projects" class="back-link">← Kembali ke proyek</a>
+    <h1>{project.name}</h1>
+    <p class="lead">{project.description || 'Belum ada deskripsi untuk repo ini.'}</p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href={project.url} target="_blank" rel="noopener noreferrer">Lihat di GitHub →</a>
+      {demo && <a class="btn btn-outline" href={demo} target="_blank" rel="noopener noreferrer">Live Demo ↗</a>}
+    </div>
+
+    <dl class="detail-meta">
+      <div><dt>Bahasa utama</dt><dd>{project.primaryLanguage ?? '—'}</dd></div>
+      <div><dt>Bintang</dt><dd>{project.stargazerCount}</dd></div>
+      <div><dt>Fork</dt><dd>{project.forkCount}</dd></div>
+      <div><dt>Lisensi</dt><dd>{project.license ?? '—'}</dd></div>
+      <div><dt>Diperbarui</dt><dd>{date}</dd></div>
+    </dl>
+
+    {project.topics.length > 0 && (
+      <section class="detail-section">
+        <h2>Topik</h2>
+        <div class="card-topics">{project.topics.map((t) => <span class="badge">{t}</span>)}</div>
+      </section>
+    )}
+
+    <section class="detail-section">
+      <h2>README</h2>
+      <p class="readme-note">Baca README lengkap langsung di <a href={project.url} target="_blank" rel="noopener noreferrer">repository GitHub</a>.</p>
+    </section>
+  </article>
+</BaseLayout>

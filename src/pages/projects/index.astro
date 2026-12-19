@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects, languages } from '../../data/projects';
+
+const counts = languages.map((language) => ({
+  name: language,
+  total: projects.filter((p) => p.primaryLanguage === language).length,
+})).sort((a, b) => b.total - a.total);
+---
+
+<BaseLayout title="Projects — xein" description="Daftar seluruh proyek publik xein di GitHub.">
+  <section class="section container">
+    <h1>Proyek</h1>
+    <p class="lead">{projects.length} repository publik. Filter berdasarkan bahasa atau cari nama/topik.</p>
+
+    <div class="filters">
+      <label class="search-wrap">
+        <span class="sr-only">Cari proyek</span>
+        <input id="project-search" type="search" placeholder="Cari proyek…" autocomplete="off" />
+      </label>
+      <div class="filter-chips" role="group" aria-label="Filter bahasa">
+        <button class="filter-chip" data-lang="" aria-pressed="true">Semua</button>
+        {counts.map(({ name, total }) => (
+          <button class="filter-chip" data-lang={name} aria-pressed="false">{name} <span class="chip-count">{total}</span></button>
+        ))}
+      </div>
+      <p class="result-info"><span id="result-count">{projects.length}</span> proyek ditampilkan</p>
+    </div>
+
+    <div class="project-grid">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+
+    <p id="empty-state" class="empty-state" hidden>Tidak ada proyek yang cocok. Coba hapus filter.</p>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initProjectsFilter } from '../../scripts/projects-client';
+  initProjectsFilter();
+</script>

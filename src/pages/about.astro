@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+---
+
+<BaseLayout title="About — xein" description="Tentang xein, skill, dan perjalanan belajar.">
+  <section class="section container about">
+    <header class="about-head">
+      <img class="avatar" src={`https://github.com/${profile.username}.png?size=200`} alt={`Foto profil ${profile.name}`} width="120" height="120" loading="lazy" />
+      <div>
+        <h1>{profile.name}</h1>
+        <p class="lead">{profile.role}</p>
+        <p>{profile.bio}</p>
+      </div>
+    </header>
+
+    <section class="detail-section">
+      <h2>Skill</h2>
+      <div class="skill-groups">
+        {Object.entries(profile.skills).map(([group, items]) => (
+          <div class="skill-group">
+            <h3>{group}</h3>
+            <div class="card-topics">{items.map((item) => <span class="badge">{item}</span>)}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2>Perjalanan</h2>
+      <ol class="timeline">
+        {profile.timeline.map((item) => (
+          <li>
+            <span class="timeline-year">{item.year}</span>
+            <strong>{item.title}</strong>
+            <p>{item.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </section>
+</BaseLayout>

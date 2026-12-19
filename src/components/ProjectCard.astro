@@ -1,0 +1,29 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props { project: Project }
+const { project } = Astro.props;
+const demo = project.homepage.startsWith('http') ? project.homepage : null;
+const date = new Date(project.pushedAt).toLocaleDateString('id-ID', { month: 'short', year: 'numeric' });
+---
+
+<article class="project-card" data-language={project.primaryLanguage ?? ''} data-search={`${project.name} ${project.description} ${project.topics.join(' ')}`.toLowerCase()}>
+  <div class="card-top">
+    <h3 class="card-title">{project.name}</h3>
+    <span class="lang-dot" style={`--dot:${project.primaryLanguageHex ?? '#a3a3a3'}`} aria-hidden="true"></span>
+  </div>
+  <p class="card-desc">{project.description || 'Belum ada deskripsi untuk repo ini.'}</p>
+  <div class="card-topics">
+    {project.topics.map((topic) => <span class="badge">{topic}</span>)}
+  </div>
+  <div class="card-meta">
+    {project.primaryLanguage && <span>{project.primaryLanguage}</span>}
+    <span title="Stars">★ {project.stargazerCount}</span>
+    <span title="Forks">⑂ {project.forkCount}</span>
+    <span title="Terakhir di-update">{date}</span>
+  </div>
+  <div class="card-actions">
+    <a href={project.url} target="_blank" rel="noopener noreferrer">Lihat kode →</a>
+    {demo && <a href={demo} target="_blank" rel="noopener noreferrer">Demo ↗</a>}
+  </div>
+</article>

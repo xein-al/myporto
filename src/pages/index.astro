@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeaturedProjects from '../components/FeaturedProjects.astro';
+import { projects, languages, totalStars } from '../data/projects';
+import { profile } from '../data/profile';
+---
+
+<BaseLayout>
+  <section class="hero container">
+    <p class="eyebrow">Halo, saya</p>
+    <h1 class="hero-title">{profile.name}<span class="brand-dot">.</span></h1>
+    <p class="hero-role">{profile.role}</p>
+    <p class="hero-bio">{profile.bio}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/projects">Lihat Proyek</a>
+      <a class="btn btn-outline" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+
+    <dl class="stats">
+      <div><dt>Proyek</dt><dd>{projects.length}</dd></div>
+      <div><dt>Bahasa</dt><dd>{languages.length}</dd></div>
+      <div><dt>Stars</dt><dd>{totalStars}</dd></div>
+    </dl>
+  </section>
+
+  <section class="section container">
+    <div class="section-head">
+      <h2>Proyek Pilihan</h2>
+      <a href="/projects">Semua proyek →</a>
+    </div>
+    <FeaturedProjects />
+  </section>
+</BaseLayout>

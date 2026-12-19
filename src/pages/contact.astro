@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+
+const subject = encodeURIComponent('Halo xein, mau ngobrol soal…');
+---
+
+<BaseLayout title="Contact — xein" description="Hubungi xein untuk kolaborasi atau diskusi.">
+  <section class="section container contact">
+    <h1>Hubungi saya</h1>
+    <p class="lead">Punya ide proyek, lowongan, atau cuma mau ngobrol? Pilih kanal yang paling nyaman.</p>
+
+    <div class="contact-cards">
+      <a class="contact-card" href={`mailto:${profile.email}?subject=${subject}`}>
+        <span class="contact-icon">✉</span>
+        <strong>Email</strong>
+        <span>{profile.email}</span>
+      </a>
+      <a class="contact-card" href={profile.github} target="_blank" rel="noopener noreferrer">
+        <span class="contact-icon">⌘</span>
+        <strong>GitHub</strong>
+        <span>@{profile.username}</span>
+      </a>
+      <a class="contact-card" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+        <span class="contact-icon">in</span>
+        <strong>LinkedIn</strong>
+        <span>Profil saya</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
